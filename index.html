@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-инфлюенсеры и аватары — Аналитический отчёт 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg-dark: #06080f;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-card-hover: #1a2332;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --accent-red: #ef4444;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(255,255,255,0.06);
+            --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #10b981);
+            --gradient-3: linear-gradient(135deg, #f59e0b, #ef4444);
+            --gradient-4: linear-gradient(135deg, #ec4899, #8b5cf6);
+            --glass: rgba(255,255,255,0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.07) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 70px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), rgba(139,92,246,0.3), transparent);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #c4cdd8 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Mega Stats Row */
+        .mega-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .mega-stat {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(12px);
+        }
+
+        .mega-stat:hover {
+            transform: translateY(-6px);
+            border-color: rgba(59,130,246,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .mega-stat::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .mega-stat:nth-child(1)::before { background: var(--gradient-1); }
+        .mega-stat:nth-child(2)::before { background: var(--gradient-2); }
+        .mega-stat:nth-child(3)::before { background: var(--gradient-3); }
+        .mega-stat:nth-child(4)::before { background: var(--gradient-4); }
+
+        .mega-stat .value {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .mega-stat:nth-child(1) .value { color: var(--accent-blue); }
+        .mega-stat:nth-child(2) .value { color: var(--accent-green); }
+        .mega-stat:nth-child(3) .value { color: var(--accent-orange); }
+        .mega-stat:nth-child(4) .value { color: var(--accent-pink); }
+
+        .mega-stat .label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .mega-stat .sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Chart Bars */
+        .bar-chart {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(12px);
+        }
+
+        .bar-chart h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: var(--text-primary);
+        }
+
+        .bar-item {
+            margin-bottom: 20px;
+        }
+
+        .bar-item .bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .bar-item .bar-label {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .bar-item .bar-value {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .bar-track {
+            height: 10px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 1.5s ease;
+            position: relative;
+        }
+
+        .bar-fill.blue { background: var(--gradient-1); }
+        .bar-fill.green { background: var(--gradient-2); }
+        .bar-fill.orange { background: var(--gradient-3); }
+        .bar-fill.pink { background: var(--gradient-4); }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        /* Insight Cards */
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(12px);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139,92,246,0.3);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.25);
+        }
+
+        .insight-card .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .insight-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .insight-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Sentiment Gauge */
+        .sentiment-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .sentiment-section { grid-template-columns: 1fr; }
+        }
+
+        .sentiment-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+        }
+
+        .sentiment-box h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sentiment-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sentiment-item:last-child { border-bottom: none; }
+
+        .sentiment-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .sentiment-dot.positive { background: var(--accent-green); box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+        .sentiment-dot.mixed { background: var(--accent-orange); box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+        .sentiment-dot.negative { background: var(--accent-red); box-shadow: 0 0 10px rgba(239,68,68,0.5); }
+
+        .sentiment-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .sentiment-tag {
+            margin-left: auto;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 100px;
+            flex-shrink: 0;
+        }
+
+        .sentiment-tag.positive { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+        .sentiment-tag.mixed { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
+        .sentiment-tag.negative { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            margin-top: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 3px solid var(--bg-dark);
+            box-shadow: 0 0 12px rgba(59,130,246,0.5);
+        }
+
+        .timeline-item .date {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+        }
+
+        .timeline-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Action Cards */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .action-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.25);
+        }
+
+        .action-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .action-card:nth-child(1)::after { background: var(--gradient-1); }
+        .action-card:nth-child(2)::after { background: var(--gradient-2); }
+        .action-card:nth-child(3)::after { background: var(--gradient-3); }
+
+        .action-card .num {
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.04);
+            position: absolute;
+            top: 12px; right: 20px;
+        }
+
+        .action-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Comparison Table */
+        .comp-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+        }
+
+        .comp-table thead th {
+            padding: 18px 20px;
+            text-align: left;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table tbody td {
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table tbody tr:last-child td { border-bottom: none; }
+
+        .comp-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .comp-table tbody tr:hover { background: rgba(59,130,246,0.06); }
+
+        .comp-table .highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .comp-table .warning {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border: 1px solid rgba(59,130,246,0.15);
+            border-radius: 28px;
+            padding: 64px 40px;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.06), transparent 50%);
+            animation: ctaGlow 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes ctaGlow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(5%, 5%); }
+        }
+
+        .cta-box h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .cta-box p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 32px;
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: var(--accent-purple); }
+
+        /* Pill Tags */
+        .pill {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .pill-blue { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+        .pill-green { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+        .pill-purple { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
+
+        /* Animated entrance */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Players Grid */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .player-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(12px);
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .player-card .player-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .player-card .player-type {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .player-card .player-stat {
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive table */
+        @media (max-width: 768px) {
+            .comp-table { font-size: 0.82rem; }
+            .comp-table thead th,
+            .comp-table tbody td { padding: 12px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">Аналитический отчёт / Март 2026</div>
+        <h1>ИИ-инфлюенсеры и<br><span>цифровые аватары</span></h1>
+        <p>Комплексный анализ корпоративных настроений, рыночной динамики и стратегических возможностей в экосистеме виртуальных инфлюенсеров на базе ИИ для руководителей корпоративных продаж.</p>
+    </section>
+
+    <!-- MEGA STATS -->
+    <section class="section reveal">
+        <div class="section-label">Обзор рынка</div>
+        <div class="section-title">Ключевые цифры</div>
+        <div class="section-desc">Главные рыночные индикаторы, демонстрирующие взрывной рост и массовое корпоративное внедрение.</div>
+
+        <div class="mega-stats">
+            <div class="mega-stat fade-in">
+                <div class="value">$45,9B</div>
+                <div class="label">Рынок виртуальных инфлюенсеров к 2030</div>
+                <div class="sub">CAGR 40,8% (2025-2030)</div>
+            </div>
+            <div class="mega-stat fade-in">
+                <div class="value">$5,93B</div>
+                <div class="label">Рынок ИИ-аватаров к 2032</div>
+                <div class="sub">Траектория роста CAGR 33,1%</div>
+            </div>
+            <div class="mega-stat fade-in">
+                <div class="value">5,78x</div>
+                <div class="label">Средний ROI на $1 вложений</div>
+                <div class="sub">В 11 раз выше, чем у традиционной цифровой рекламы</div>
+            </div>
+            <div class="mega-stat fade-in">
+                <div class="value">92%</div>
+                <div class="label">Брендов используют/планируют ИИ</div>
+                <div class="sub">Для проведения инфлюенсер-кампаний</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORPORATE SENTIMENT -->
+    <section class="section reveal">
+        <div class="section-label">Ключевой инсайт</div>
+        <div class="section-title">Анализ корпоративных настроений</div>
+        <div class="section-desc">Как крупные предприятия воспринимают ИИ-инфлюенсеров и цифровых аватаров — и где находятся точки трения.</div>
+
+        <div class="sentiment-section">
+            <div class="sentiment-box">
+                <h4><span style="color: var(--accent-green);">&#9650;</span> Позитивные сигналы</h4>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot positive"></div>
+                    <div class="sentiment-text">51% лидеров отрасли решительно поддерживают полную ИИ-автоматизацию инфлюенсер-маркетинга</div>
+                    <div class="sentiment-tag positive">Сильный</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot positive"></div>
+                    <div class="sentiment-text">74% брендов перенаправляют бюджеты на креаторские программы в 2026</div>
+                    <div class="sentiment-tag positive">Сильный</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot positive"></div>
+                    <div class="sentiment-text">Microsoft и Google предлагают $400K-$600K за долгосрочные ИИ-партнёрства с креаторами</div>
+                    <div class="sentiment-tag positive">Сильный</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot positive"></div>
+                    <div class="sentiment-text">66,4% маркетологов отмечают, что ИИ улучшает результаты кампаний</div>
+                    <div class="sentiment-tag positive">Сильный</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot positive"></div>
+                    <div class="sentiment-text">CMO выделяют до 30% бюджетов на инфлюенсеров виртуальным/CGI-персонажам</div>
+                    <div class="sentiment-tag positive">Растёт</div>
+                </div>
+            </div>
+
+            <div class="sentiment-box">
+                <h4><span style="color: var(--accent-orange);">&#9888;</span> Сигналы риска</h4>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot mixed"></div>
+                    <div class="sentiment-text">52% потребителей обеспокоены нераскрытым ИИ-контентом от брендов</div>
+                    <div class="sentiment-tag mixed">Осторожно</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot mixed"></div>
+                    <div class="sentiment-text">~50% потребителей не готовы к тому, что бренды используют ИИ-инфлюенсеров</div>
+                    <div class="sentiment-tag mixed">Осторожно</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot negative"></div>
+                    <div class="sentiment-text">Предпочтение ИИ-контента упало с 60% (2023) до 26% (2025)</div>
+                    <div class="sentiment-tag negative">Риск</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot mixed"></div>
+                    <div class="sentiment-text">32% потребителей считают, что ИИ негативно повлиял на креаторскую экономику</div>
+                    <div class="sentiment-tag mixed">Осторожно</div>
+                </div>
+                <div class="sentiment-item">
+                    <div class="sentiment-dot mixed"></div>
+                    <div class="sentiment-text">Живые инфлюенсеры по-прежнему лидируют по конверсии благодаря воспринимаемой аутентичности</div>
+                    <div class="sentiment-tag mixed">Осторожно</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADOPTION METRICS -->
+    <section class="section reveal">
+        <div class="section-label">Внедрение</div>
+        <div class="section-title">Корпоративное внедрение и распределение бюджетов</div>
+
+        <div class="two-col">
+            <div class="bar-chart">
+                <h3>Интеграция ИИ в инфлюенсер-маркетинг</h3>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Бренды, использующие/планирующие ИИ для кампаний</span>
+                        <span class="bar-value">92%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill blue" style="width: 92%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Бренды, перенаправляющие бюджет на креаторские программы</span>
+                        <span class="bar-value">74%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill green" style="width: 74%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">ИИ улучшает результаты кампаний</span>
+                        <span class="bar-value">66,4%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill pink" style="width: 66.4%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Маркетологи, использующие виртуальных инфлюенсеров</span>
+                        <span class="bar-value">62,2%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill orange" style="width: 62.2%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Лидеры, выступающие за полную ИИ-автоматизацию</span>
+                        <span class="bar-value">51%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill blue" style="width: 51%;"></div></div>
+                </div>
+            </div>
+
+            <div class="bar-chart">
+                <h3>Где ИИ приносит наибольшую ценность</h3>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Поиск и подбор креаторов</span>
+                        <span class="bar-value">36,7%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill green" style="width: 73.4%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Персонализация контента в масштабе</span>
+                        <span class="bar-value">экономия 30-50%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill blue" style="width: 65%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Анализ тональности и предотвращение кризисов</span>
+                        <span class="bar-value">в 3,4 раза быстрее</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill pink" style="width: 78%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Повышение точности подбора инфлюенсеров</span>
+                        <span class="bar-value">+27%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill orange" style="width: 54%;"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-header">
+                        <span class="bar-label">Снижение производственных затрат</span>
+                        <span class="bar-value">до 80%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill green" style="width: 80%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USE CASES COMPARISON -->
+    <section class="section reveal">
+        <div class="section-label">Корпоративные сценарии</div>
+        <div class="section-title">ИИ-аватары vs. живые инфлюенсеры</div>
+        <div class="section-desc">Стратегическое сравнение для корпоративных руководителей, оценивающих решения с цифровыми людьми.</div>
+
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Параметр</th>
+                    <th>ИИ-аватар / Виртуальный инфлюенсер</th>
+                    <th>Живой инфлюенсер</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Доступность</td>
+                    <td class="highlight">24/7, мультиязычность, без усталости</td>
+                    <td>Ограничена расписанием и часовым поясом</td>
+                </tr>
+                <tr>
+                    <td>Безопасность бренда</td>
+                    <td class="highlight">Полный контроль, нулевой риск скандала</td>
+                    <td class="warning">Репутационные риски</td>
+                </tr>
+                <tr>
+                    <td>Масштабируемость контента</td>
+                    <td class="highlight">Неограниченная, по запросу</td>
+                    <td>Ограничена пропускной способностью креатора</td>
+                </tr>
+                <tr>
+                    <td>Аутентичность / Доверие</td>
+                    <td class="warning">Более низкая воспринимаемая аутентичность</td>
+                    <td class="highlight">Более сильная эмоциональная связь</td>
+                </tr>
+                <tr>
+                    <td>Конверсия</td>
+                    <td class="warning">Растёт, но всё ещё отстаёт</td>
+                    <td class="highlight">Статистически более высокая конверсия</td>
+                </tr>
+                <tr>
+                    <td>Стоимость при масштабировании</td>
+                    <td class="highlight">Экономия на производстве 80%+</td>
+                    <td>Линейный рост затрат с масштабом</td>
+                </tr>
+                <tr>
+                    <td>Долгосрочная ценность IP</td>
+                    <td class="highlight">Собственный актив, растущий в цене</td>
+                    <td>Нет права собственности, риск зависимости</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- KEY PLAYERS -->
+    <section class="section reveal">
+        <div class="section-label">Экосистема</div>
+        <div class="section-title">Ключевые игроки и значимые сделки</div>
+        <div class="section-desc">Крупнейшие технологические поставщики и знаковые корпоративные партнёрства, формирующие рынок.</div>
+
+        <div class="players-grid">
+            <div class="player-card">
+                <div class="player-name">Synthesia</div>
+                <div class="player-type">ИИ-видеоаватары</div>
+                <div class="player-stat">Партнёрство: Shutterstock (апр 2025)</div>
+            </div>
+            <div class="player-card">
+                <div class="player-name">HeyGen</div>
+                <div class="player-type">ИИ-видеоплатформа</div>
+                <div class="player-stat">Партнёрство: HubSpot (апр 2025)</div>
+            </div>
+            <div class="player-card">
+                <div class="player-name">D-ID</div>
+                <div class="player-type">Цифровые люди</div>
+                <div class="player-stat">Партнёрство: Microsoft Teams (мар 2025)</div>
+            </div>
+            <div class="player-card">
+                <div class="player-name">Soul Machines</div>
+                <div class="player-type">Эмоционально отзывчивые аватары</div>
+                <div class="player-stat">Фокус на корпоративном CX</div>
+            </div>
+            <div class="player-card">
+                <div class="player-name">Lil Miquela</div>
+                <div class="player-type">Виртуальный инфлюенсер</div>
+                <div class="player-stat">91 бренд-сделка, $235K медиаценность</div>
+            </div>
+            <div class="player-card">
+                <div class="player-name">NVIDIA</div>
+                <div class="player-type">Инфраструктура цифровых людей</div>
+                <div class="player-stat">Платформа Omniverse Avatar</div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div style="margin-top: 48px;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 24px;">Значимые сделки последнего времени</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="date">Март 2025</div>
+                    <h4>Microsoft + D-ID</h4>
+                    <p>Агентные ИИ-аватары интегрированы в Microsoft Teams для корпоративных коммуникаций</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">Апрель 2025</div>
+                    <h4>Synthesia + Shutterstock</h4>
+                    <p>Совместные ИИ-исследования для улучшения предобучения модели EXPRESS-2</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">Апрель 2025</div>
+                    <h4>HeyGen + HubSpot</h4>
+                    <p>Персонализированные ИИ-видеокампании, интегрированные в маркетинговые воркфлоу HubSpot</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">Февраль 2026</div>
+                    <h4>Microsoft и Google</h4>
+                    <p>Долгосрочные партнёрские контракты с креаторами на $400K-$600K, сигнализирующие о корпоративной приверженности</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRATEGIC INSIGHTS -->
+    <section class="section reveal">
+        <div class="section-label">Стратегический план</div>
+        <div class="section-title">Инсайты для корпоративных продаж</div>
+        <div class="section-desc">Практическая аналитика для позиционирования решений на базе ИИ-аватаров корпоративным покупателям.</div>
+
+        <div class="two-col" style="margin-bottom: 24px;">
+            <div class="insight-card">
+                <div class="icon" style="background: rgba(59,130,246,0.15);">&#127919;</div>
+                <h4>Начинайте с управления рисками, а не с инноваций</h4>
+                <p>Корпорации заботятся о безопасности бренда. 78% PR-проблем предотвращаются с помощью ИИ-анализа тональности. Позиционируйте аватаров как инструмент снижения рисков — управляемые, без скандалов, всегда соответствуют бренду. Это резонирует с C-suite больше, чем «передовые технологии».</p>
+            </div>
+            <div class="insight-card">
+                <div class="icon" style="background: rgba(16,185,129,0.15);">&#128176;</div>
+                <h4>ROI говорит сам за себя</h4>
+                <p>Экономия на производстве 80%+, ROI 5,78x, снижение стоимости кампаний на 30-50%. Кейс Unilever: 3,5 млрд показов, 52% новых клиентов. Начинайте с цифр — бюджеты утверждают CFO, а не только CMO.</p>
+            </div>
+        </div>
+        <div class="two-col" style="margin-bottom: 24px;">
+            <div class="insight-card">
+                <div class="icon" style="background: rgba(245,158,11,0.15);">&#9888;&#65039;</div>
+                <h4>Открыто говорите о проблеме аутентичности</h4>
+                <p>Доверие потребителей снижается — предпочтение ИИ-контента упало с 60% до 26%. Грамотное позиционирование: ИИ-аватары для масштаба + живые инфлюенсеры для доверия. Продавайте гибридную модель. Клиенты, ставящие только на ИИ, столкнутся с барьерами конверсии.</p>
+            </div>
+            <div class="insight-card">
+                <div class="icon" style="background: rgba(139,92,246,0.15);">&#128640;</div>
+                <h4>Выбирайте правильные точки входа</h4>
+                <p>Аватары для клиентского сервиса (виртуальные ассистенты), корпоративного обучения, внутренних коммуникаций — здесь НУЛЕВОЕ сопротивление по аутентичности. Войдя в организацию через внутренние сценарии, переходите к маркетинговым аватарам.</p>
+            </div>
+        </div>
+
+        <div class="action-grid">
+            <div class="action-card">
+                <div class="num">01</div>
+                <h4>Продавайте собственный IP, а не арендованный охват</h4>
+                <p>В отличие от живых инфлюенсеров (риск зависимости), ИИ-аватары — это собственные активы, растущие в цене. Ведите разговор о создании проприетарного цифрового IP, а не об аренде внимания у креаторов, которые могут уйти в любой момент.</p>
+            </div>
+            <div class="action-card">
+                <div class="num">02</div>
+                <h4>Используйте корпоративную волну</h4>
+                <p>Microsoft, NVIDIA и Google активно инвестируют. При презентации ориентируйтесь на их экосистемы — «совместимо с Microsoft Teams через D-ID», «на базе NVIDIA Omniverse» — это мгновенно добавляет доверия.</p>
+            </div>
+            <div class="action-card">
+                <div class="num">03</div>
+                <h4>Прозрачность = конкурентное преимущество</h4>
+                <p>52% потребителей беспокоятся о нераскрытом ИИ. Бренды, которые прозрачно маркируют ИИ-аватаров, выстраивают доверие. Позиционируйте ваш продукт со встроенными инструментами прозрачности — это превращает рыночный риск в ваше уникальное торговое преимущество.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKET FORECAST -->
+    <section class="section reveal">
+        <div class="section-label">Прогноз</div>
+        <div class="section-title">Траектория рынка 2025-2032</div>
+
+        <div class="bar-chart">
+            <h3>Прогнозируемый рост рынка (рынок ИИ-аватаров)</h3>
+            <div class="bar-item">
+                <div class="bar-header">
+                    <span class="bar-label">2025</span>
+                    <span class="bar-value">$0,8B</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill blue" style="width: 13.5%;"></div></div>
+            </div>
+            <div class="bar-item">
+                <div class="bar-header">
+                    <span class="bar-label">2026</span>
+                    <span class="bar-value">$1,1B</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill blue" style="width: 18.5%;"></div></div>
+            </div>
+            <div class="bar-item">
+                <div class="bar-header">
+                    <span class="bar-label">2028</span>
+                    <span class="bar-value">$1,9B</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill green" style="width: 32%;"></div></div>
+            </div>
+            <div class="bar-item">
+                <div class="bar-header">
+                    <span class="bar-label">2030</span>
+                    <span class="bar-value">$3,4B</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill pink" style="width: 57%;"></div></div>
+            </div>
+            <div class="bar-item">
+                <div class="bar-header">
+                    <span class="bar-label">2032</span>
+                    <span class="bar-value">$5,93B</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill orange" style="width: 100%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+        <div class="cta-box">
+            <h2>Окно возможностей — сейчас</h2>
+            <p>92% брендов внедряют ИИ для инфлюенсер-кампаний. Корпоративные бюджеты перераспределяются. Ранние игроки на рынке ИИ-аватаров захватят непропорционально большую долю рынка на $45,9B.</p>
+            <div>
+                <span class="pill pill-blue" style="margin: 4px;">Рынок $45,9B к 2030</span>
+                <span class="pill pill-green" style="margin: 4px;">CAGR 40,8%</span>
+                <span class="pill pill-purple" style="margin: 4px;">92% внедрение брендами</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>ИИ-инфлюенсеры и цифровые аватары — Аналитический отчёт / Март 2026</p>
+        <p style="margin-top: 8px;">Источники данных:
+            <a href="https://www.marketsandmarkets.com/Market-Reports/ai-avatar-market-146528536.html">MarketsandMarkets</a>,
+            <a href="https://www.grandviewresearch.com/industry-analysis/virtual-influencer-market-report">Grand View Research</a>,
+            <a href="https://influencermarketinghub.com/influencer-marketing-benchmark-report/">Influencer Marketing Hub</a>,
+            <a href="https://metricool.com/ai-virtual-influencers/">Metricool</a>,
+            <a href="https://sociallyin.com/influencer-marketing-statistics/">SociallyIn</a>,
+            <a href="https://www.designrush.com/agency/social-media-marketing/influencer-marketing/trends/ai-influencers">DesignRush</a>
+        </p>
+    </footer>
+
+</div>
+
+<script>
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
